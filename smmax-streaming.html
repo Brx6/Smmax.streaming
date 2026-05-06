@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Streaming SM-Max – Assinaturas Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --p1: #7b2ff7;
+  --p2: #f107a3;
+  --p3: #bf1aee;
+  --gold: #ffd700;
+  --dark: #07060d;
+  --dark2: #0e0c1a;
+  --card: #12101f;
+  --card2: #1a1730;
+  --border: rgba(123,47,247,0.18);
+  --text: #f2f0ff;
+  --muted: #9b96b8;
+  --grad: linear-gradient(135deg, var(--p1), var(--p2));
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--dark);
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ─── CUSTOM CURSOR ─── */
+.cursor {
+  width: 12px; height: 12px;
+  background: var(--p2);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.15s ease;
+  mix-blend-mode: screen;
+}
+.cursor-ring {
+  width: 36px; height: 36px;
+  border: 1.5px solid rgba(241,7,163,0.5);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  transition: all 0.25s ease;
+}
+
+/* ─── NOISE OVERLAY ─── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9997;
+  opacity: 0.35;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 500;
+  padding: 14px 32px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(7,6,13,0.8);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  display: flex; align-items: center; gap: 12px;
+  text-decoration: none;
+}
+
+.nav-logo img {
+  height: 40px; width: 40px;
+  object-fit: contain;
+}
+
+.nav-brand-text {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.nav-right {
+  display: flex; align-items: center; gap: 14px;
+}
+
+.nav-link {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: color 0.2s;
+  display: none;
+}
+@media(min-width:600px){ .nav-link { display: inline; } }
+.nav-link:hover { color: var(--text); }
+
+.btn-glow {
+  background: var(--grad);
+  color: #fff;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 0.88rem;
+  padding: 10px 24px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 0 20px rgba(241,7,163,0.4);
+  transition: box-shadow 0.25s, transform 0.2s;
+  white-space: nowrap;
+}
+.btn-glow:hover {
+  box-shadow: 0 0 36px rgba(241,7,163,0.7);
+  transform: translateY(-1px) scale(1.03);
+}
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 120px 24px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* orbs */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+.orb-1 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(123,47,247,0.35), transparent 70%);
+  top: -100px; left: -100px;
+  animation: orb-drift 12s ease-in-out infinite alternate;
+}
+.orb-2 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(241,7,163,0.3), transparent 70%);
+  bottom: -80px; right: -80px;
+  animation: orb-drift 14s ease-in-out infinite alternate-reverse;
+}
+.orb-3 {
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(191,26,238,0.2), transparent 70%);
+  top: 40%; left: 50%;
+  animation: orb-drift 18s ease-in-out infinite alternate;
+}
+@keyframes orb-drift {
+  from { transform: translate(0,0) scale(1); }
+  to   { transform: translate(40px, 30px) scale(1.1); }
+}
+
+/* hero particles */
+.particles {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+}
+.particle {
+  position: absolute;
+  width: 2px; height: 2px;
+  background: var(--p2);
+  border-radius: 50%;
+  animation: particle-float linear infinite;
+  opacity: 0;
+}
+@keyframes particle-float {
+  0%   { opacity: 0; transform: translateY(100vh) scale(0); }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-10vh) scale(1.5); }
+}
+
+.hero-content { position: relative; z-index: 2; max-width: 800px; }
+
+.hero-logo {
+  width: 90px; height: 90px;
+  object-fit: contain;
+  margin-bottom: 20px;
+  animation: fadeUp 0.7s ease both;
+  filter: drop-shadow(0 0 28px rgba(241,7,163,0.6));
+}
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(123,47,247,0.12);
+  border: 1px solid rgba(123,47,247,0.3);
+  border-radius: 50px;
+  padding: 6px 18px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #c084fc;
+  margin-bottom: 22px;
+  animation: fadeUp 0.7s ease 0.1s both;
+}
+.eyebrow-dot {
+  width: 6px; height: 6px;
+  background: var(--p2);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--p2);
+  animation: pulse 1.5s ease infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.4)} }
+
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2.8rem, 10vw, 6.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -1px;
+  animation: fadeUp 0.7s ease 0.15s both;
+}
+.hero h1 .grad-text {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-tagline {
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  color: var(--muted);
+  font-weight: 400;
+  margin-top: 18px;
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.7;
+  animation: fadeUp 0.7s ease 0.2s both;
+}
+
+.hero-actions {
+  margin-top: 36px;
+  display: flex; flex-wrap: wrap; gap: 14px;
+  justify-content: center;
+  animation: fadeUp 0.7s ease 0.25s both;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 10px 26px;
+  border-radius: 50px;
+  border: 1.5px solid rgba(255,255,255,0.15);
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+.btn-outline:hover {
+  border-color: var(--p1);
+  background: rgba(123,47,247,0.08);
+}
+
+.platform-pills {
+  margin-top: 50px;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+  animation: fadeUp 0.7s ease 0.35s both;
+}
+.pill {
+  display: flex; align-items: center; gap: 7px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 50px;
+  padding: 7px 16px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  transition: border-color 0.2s, background 0.2s;
+}
+.pill:hover {
+  border-color: rgba(123,47,247,0.4);
+  background: rgba(123,47,247,0.07);
+}
+.pill-icon { font-size: 1rem; }
+
+/* stats */
+.stats-row {
+  margin-top: 60px;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(255,255,255,0.02);
+  animation: fadeUp 0.7s ease 0.4s both;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.stat-item {
+  flex: 1; min-width: 130px;
+  padding: 20px 16px;
+  text-align: center;
+  border-right: 1px solid var(--border);
+  position: relative;
+}
+.stat-item:last-child { border-right: none; }
+.stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.9rem;
+  font-weight: 800;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+.stat-lbl {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+  margin-top: 4px;
+  text-transform: uppercase;
+}
+
+/* ─── SECTIONS ─── */
+section { padding: 90px 24px; position: relative; }
+.container { max-width: 960px; margin: 0 auto; }
+
+.section-eyebrow {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--p2);
+  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 10px;
+}
+.section-eyebrow::before {
+  content: '';
+  width: 28px; height: 2px;
+  background: var(--p2);
+  border-radius: 2px;
+}
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.9rem, 5vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.08;
+  margin-bottom: 14px;
+}
+.section-title .grad-text {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.section-desc {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.75;
+  max-width: 520px;
+  margin-bottom: 48px;
+}
+
+/* ─── PLATFORMS GRID ─── */
+.platforms-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 14px;
+}
+.pf-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 28px 16px 22px;
+  text-align: center;
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+.pf-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--grad);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.pf-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(241,7,163,0.4);
+  box-shadow: 0 16px 40px rgba(123,47,247,0.2);
+}
+.pf-card:hover::before { opacity: 0.06; }
+.pf-card > * { position: relative; z-index: 1; }
+.pf-emoji { font-size: 2.6rem; margin-bottom: 12px; display: block; }
+.pf-name { font-weight: 800; font-size: 0.88rem; margin-bottom: 8px; }
+.pf-price {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 800;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.pf-period { font-size: 0.68rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
+
+/* ─── DORAMAS ─── */
+.doramas-section {
+  background: var(--dark2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.doramas-inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  align-items: center;
+}
+@media(min-width:700px){
+  .doramas-inner { grid-template-columns: 1fr 1fr; }
+}
+.doramas-visual {
+  position: relative;
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 36px 28px;
+  overflow: hidden;
+  text-align: center;
+}
+.doramas-visual::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 180px; height: 180px;
+  background: radial-gradient(circle, rgba(241,7,163,0.25), transparent 70%);
+}
+.doramas-count {
+  font-family: 'Syne', sans-serif;
+  font-size: 5rem;
+  font-weight: 800;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+.doramas-label {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-top: 8px;
+}
+.doramas-sub { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
+.dorama-tags {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin-top: 20px; justify-content: center;
+}
+.dtag {
+  background: rgba(123,47,247,0.12);
+  border: 1px solid rgba(123,47,247,0.25);
+  border-radius: 50px;
+  padding: 4px 14px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #c084fc;
+}
+
+/* ─── FEATURES ─── */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 18px;
+}
+.feat-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 28px 24px;
+  transition: border-color 0.25s, transform 0.25s;
+}
+.feat-card:hover {
+  border-color: rgba(123,47,247,0.4);
+  transform: translateY(-4px);
+}
+.feat-icon {
+  width: 48px; height: 48px;
+  background: rgba(123,47,247,0.12);
+  border: 1px solid rgba(123,47,247,0.2);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 16px;
+}
+.feat-title { font-size: 1rem; font-weight: 800; margin-bottom: 8px; }
+.feat-desc { font-size: 0.87rem; color: var(--muted); line-height: 1.65; }
+
+/* ─── PRICING ─── */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+.price-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 30px 22px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+.price-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--grad);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.price-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(123,47,247,0.35);
+  box-shadow: 0 16px 40px rgba(123,47,247,0.15);
+}
+.price-card:hover::after { opacity: 1; }
+.price-card.hero-card {
+  border-color: rgba(241,7,163,0.4);
+  background: linear-gradient(160deg, #1a1030, #12101f);
+  box-shadow: 0 0 0 1px rgba(241,7,163,0.25), 0 12px 40px rgba(241,7,163,0.15);
+}
+.price-card.hero-card::after { opacity: 1; }
+.hot-badge {
+  position: absolute; top: -1px; right: 18px;
+  background: var(--p2);
+  color: #fff;
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 0 0 10px 10px;
+}
+.price-icon { font-size: 2.2rem; margin-bottom: 10px; }
+.price-name { font-weight: 800; font-size: 0.95rem; margin-bottom: 14px; }
+.price-amount {
+  font-family: 'Syne', sans-serif;
+  font-size: 2.4rem;
+  font-weight: 800;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+.price-currency { font-size: 0.95rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+.price-period { font-size: 0.72rem; font-weight: 600; color: var(--muted); margin-bottom: 20px; }
+.price-features { list-style: none; text-align: left; margin-bottom: 22px; }
+.price-features li {
+  font-size: 0.83rem;
+  color: var(--muted);
+  font-weight: 600;
+  padding: 5px 0;
+  display: flex; align-items: center; gap: 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.price-features li:last-child { border-bottom: none; }
+.price-features li::before {
+  content: '✓';
+  color: var(--p2);
+  font-weight: 900;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+.price-btn {
+  display: block;
+  width: 100%;
+  padding: 11px;
+  border-radius: 50px;
+  border: none;
+  background: rgba(123,47,247,0.15);
+  border: 1px solid rgba(123,47,247,0.3);
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 0.88rem;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  transition: background 0.2s, border-color 0.2s;
+}
+.price-btn:hover { background: rgba(123,47,247,0.28); border-color: var(--p1); }
+.price-btn.primary { background: var(--grad); border: none; box-shadow: 0 4px 20px rgba(241,7,163,0.35); }
+.price-btn.primary:hover { box-shadow: 0 6px 28px rgba(241,7,163,0.55); }
+
+/* ─── REVIEWS ─── */
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+}
+.review-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 26px 22px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.review-card:hover { border-color: rgba(123,47,247,0.35); }
+.review-quote {
+  position: absolute;
+  top: 14px; right: 20px;
+  font-size: 3rem;
+  color: rgba(123,47,247,0.12);
+  font-family: Georgia, serif;
+  line-height: 1;
+}
+.review-stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 12px; letter-spacing: 2px; }
+.review-text {
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 18px;
+  font-weight: 400;
+}
+.review-author { display: flex; align-items: center; gap: 10px; }
+.author-avatar {
+  width: 36px; height: 36px;
+  background: var(--grad);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: #fff;
+  flex-shrink: 0;
+}
+.author-name { font-weight: 800; font-size: 0.85rem; }
+.author-loc { font-size: 0.72rem; color: var(--muted); }
+
+/* ─── FAQ ─── */
+.faq-list { display: flex; flex-direction: column; gap: 10px; max-width: 700px; }
+.faq-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.faq-item.open { border-color: rgba(123,47,247,0.35); }
+.faq-q {
+  padding: 18px 22px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center; gap: 14px;
+  user-select: none;
+}
+.faq-icon {
+  width: 26px; height: 26px;
+  background: rgba(123,47,247,0.12);
+  border: 1px solid rgba(123,47,247,0.25);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: #c084fc;
+  transition: transform 0.25s, background 0.2s;
+}
+.faq-item.open .faq-icon { transform: rotate(45deg); background: rgba(241,7,163,0.15); }
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, padding 0.25s;
+  padding: 0 22px;
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.75;
+  font-weight: 400;
+}
+.faq-item.open .faq-a {
+  max-height: 200px;
+  padding: 0 22px 18px;
+}
+
+/* ─── CTA FINAL ─── */
+.cta-final {
+  padding: 100px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.cta-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 80% at 50% 50%, rgba(123,47,247,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 50% at 30% 20%, rgba(241,7,163,0.08) 0%, transparent 60%);
+}
+.cta-border {
+  position: absolute;
+  inset: 40px;
+  border: 1px solid var(--border);
+  border-radius: 32px;
+  pointer-events: none;
+}
+.cta-content { position: relative; z-index: 2; }
+.cta-logo {
+  width: 70px; height: 70px;
+  object-fit: contain;
+  margin-bottom: 20px;
+  filter: drop-shadow(0 0 20px rgba(241,7,163,0.5));
+}
+.cta-h {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2rem, 7vw, 4rem);
+  font-weight: 800;
+  line-height: 1.05;
+  margin-bottom: 16px;
+}
+.cta-sub {
+  color: var(--muted);
+  font-size: 1rem;
+  max-width: 460px;
+  margin: 0 auto 36px;
+  line-height: 1.7;
+}
+.wa-btn {
+  display: inline-flex;
+  align-items: center; gap: 12px;
+  background: #25d366;
+  color: #fff;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 1.05rem;
+  padding: 16px 40px;
+  border-radius: 50px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 28px rgba(37,211,102,0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.wa-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 40px rgba(37,211,102,0.55);
+}
+.wa-btn svg { flex-shrink: 0; }
+
+/* ─── FOOTER ─── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 28px 24px;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.footer-logo { display: flex; align-items: center; gap: 10px; }
+.footer-logo img { height: 28px; object-fit: contain; }
+.footer-brand {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 0.95rem;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--dark2); }
+::-webkit-scrollbar-thumb { background: var(--p1); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <img src="/mnt/user-data/uploads/52536.png" alt="SM-Max Logo">
+    <span class="nav-brand-text">Streaming SM-Max</span>
+  </a>
+  <div class="nav-right">
+    <a href="#plataformas" class="nav-link">Plataformas</a>
+    <a href="#precos" class="nav-link">Preços</a>
+    <a href="https://wa.me/923388748?text=Olá!%20Quero%20uma%20assinatura%20Streaming%20SM-Max!" class="btn-glow">📲 Pedir Agora</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="particles" id="particles"></div>
+
+  <div class="hero-content">
+    <img src="/mnt/user-data/uploads/52536.png" class="hero-logo" alt="SM-Max">
+
+    <div class="hero-eyebrow">
+      <span class="eyebrow-dot"></span>
+      Entrega Imediata · Suporte 24h
+    </div>
+
+    <h1>
+      Streaming<br>
+      <span class="grad-text">SM-Max</span>
+    </h1>
+
+    <p class="hero-tagline">
+      As melhores assinaturas premium do mercado, entregues na hora.<br>
+      Netflix, Amazon, Disney+, ChatGPT, Doramas e muito mais.
+    </p>
+
+    <div class="hero-actions">
+      <a href="https://wa.me/923388748?text=Olá!%20Quero%20uma%20assinatura%20Streaming%20SM-Max!" class="btn-glow">📲 Encomendar Agora</a>
+      <a href="#plataformas" class="btn-outline">Ver Plataformas</a>
+    </div>
+
+    <div class="platform-pills">
+      <div class="pill"><span class="pill-icon">🎬</span> Netflix</div>
+      <div class="pill"><span class="pill-icon">📦</span> Amazon Prime</div>
+      <div class="pill"><span class="pill-icon">✨</span> Disney+</div>
+      <div class="pill"><span class="pill-icon">🎭</span> HBO Max</div>
+      <div class="pill"><span class="pill-icon">🤖</span> ChatGPT Plus</div>
+      <div class="pill"><span class="pill-icon">💎</span> Gemini Plus</div>
+      <div class="pill"><span class="pill-icon">🌸</span> +500 Doramas</div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-item">
+        <div class="stat-num">500+</div>
+        <div class="stat-lbl">Clientes</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">8+</div>
+        <div class="stat-lbl">Plataformas</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">4.9★</div>
+        <div class="stat-lbl">Avaliação</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">24h</div>
+        <div class="stat-lbl">Suporte</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLATAFORMAS -->
+<section id="plataformas">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-eyebrow">O que oferecemos</div>
+      <h2 class="section-title">Todas as Plataformas<br><span class="grad-text">Que Você Ama</span></h2>
+      <p class="section-desc">Acesso imediato às maiores plataformas do mundo com os melhores preços do mercado angolano.</p>
+    </div>
+    <div class="platforms-grid reveal">
+      <div class="pf-card">
+        <span class="pf-emoji">🎬</span>
+        <div class="pf-name">Netflix</div>
+        <div class="pf-price">5.000 Kz</div>
+        <div class="pf-period">por mês</div>
+      </div>
+      <div class="pf-card">
+        <span class="pf-emoji">📦</span>
+        <div class="pf-name">Amazon Prime</div>
+        <div class="pf-price">4.000 Kz</div>
+        <div class="pf-period">por mês</div>
+      </div>
+      <div class="pf-card">
+        <span class="pf-emoji">✨</span>
+        <div class="pf-name">Disney+</div>
+        <div class="pf-price">4.500 Kz</div>
+        <div class="pf-period">por mês</div>
+      </div>
+      <div class="pf-card">
+        <span class="pf-emoji">🎭</span>
+        <div class="pf-name">HBO Max</div>
+        <div class="pf-price">4.000 Kz</div>
+        <div class="pf-period">por mês</div>
+      </div>
+      <div class="pf-card">
+        <span class="pf-emoji">🤖</span>
+        <div class="pf-name">ChatGPT Plus</div>
+        <div class="pf-price">6.000 Kz</div>
+        <div class="pf-period">por mês</div>
+      </div>
+      <div class="pf-card">
+        <span class="pf-emoji">💎</span>
+        <div class="pf-name">Gemini Plus</div>
+        <div class="pf-price">6.500 Kz</div>
+        <div class="pf-period">por mês</div>
+      </div>
+      <div class="pf-card">
+        <span class="pf-emoji">🧠</span>
+        <div class="pf-name">Claude AI</div>
+        <div class="pf-price">7.000 Kz</div>
+        <div class="pf-period">por mês</div>
+      </div>
+      <div class="pf-card">
+        <span class="pf-emoji">🌸</span>
+        <div class="pf-name">+500 Doramas</div>
+        <div class="pf-price">Melhor Preço</div>
+        <div class="pf-period">consulte agora</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DORAMAS -->
+<section class="doramas-section" id="doramas">
+  <div class="container">
+    <div class="doramas-inner">
+      <div class="reveal">
+        <div class="section-eyebrow">Exclusivo SM-Max</div>
+        <h2 class="section-title">O Melhor do<br><span class="grad-text">K-Drama & Doramas</span></h2>
+        <p class="section-desc">
+          Uma coleção enorme de doramas coreanos, japoneses, tailandeses e muito mais — tudo com legendas em português, nos melhores preços do mercado.
+        </p>
+        <a href="https://wa.me/923388748?text=Quero%20saber%20sobre%20os%20doramas%20SM-Max!" class="btn-glow" style="display:inline-flex;align-items:center;gap:8px;">
+          🌸 Ver Catálogo Completo
+        </a>
+      </div>
+      <div class="doramas-visual reveal">
+        <div class="doramas-count">500+</div>
+        <div class="doramas-label">Títulos Disponíveis</div>
+        <div class="doramas-sub">Novos títulos adicionados toda semana</div>
+        <div class="dorama-tags">
+          <span class="dtag">🇰🇷 K-Drama</span>
+          <span class="dtag">🇯🇵 J-Drama</span>
+          <span class="dtag">🇹🇭 Thai Drama</span>
+          <span class="dtag">🇨🇳 C-Drama</span>
+          <span class="dtag">Romance</span>
+          <span class="dtag">Ação</span>
+          <span class="dtag">Comédia</span>
+          <span class="dtag">Legendado PT</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section id="diferenciais">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-eyebrow">Por que nos escolher</div>
+      <h2 class="section-title">Simples, Rápido<br><span class="grad-text">e Garantido</span></h2>
+      <p class="section-desc">Mais de 500 clientes confiam em nós. Aqui está o porquê.</p>
+    </div>
+    <div class="features-grid reveal">
+      <div class="feat-card">
+        <div class="feat-icon">⚡</div>
+        <div class="feat-title">Entrega Imediata</div>
+        <p class="feat-desc">Acesso enviado direto no WhatsApp em minutos após o pagamento confirmado.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🔒</div>
+        <div class="feat-title">100% Seguro</div>
+        <p class="feat-desc">Pagamento e dados protegidos. Trabalhamos com total transparência e confiança.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">💬</div>
+        <div class="feat-title">Suporte 24h</div>
+        <p class="feat-desc">Equipa disponível todos os dias para resolver qualquer problema rapidamente.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🔄</div>
+        <div class="feat-title">Garantia Total</div>
+        <p class="feat-desc">Problema com o acesso? Trocamos ou devolvemos o seu dinheiro sem questões.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">📱</div>
+        <div class="feat-title">Qualquer Dispositivo</div>
+        <p class="feat-desc">Funciona em smartphone, Smart TV, tablet e computador sem complicação.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">💰</div>
+        <div class="feat-title">Melhor Preço</div>
+        <p class="feat-desc">Os preços mais competitivos de Angola. Economize com qualidade garantida.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PREÇOS -->
+<section id="precos" style="background: var(--dark2); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="reveal" style="text-align:center; max-width:100%;">
+      <div class="section-eyebrow" style="justify-content:center;">Tabela de Preços</div>
+      <h2 class="section-title" style="text-align:center;">Preços <span class="grad-text">Imbatíveis</span></h2>
+      <p class="section-desc" style="margin:0 auto 48px; text-align:center;">Escolha a sua plataforma favorita e comece agora mesmo.</p>
+    </div>
+    <div class="pricing-grid reveal">
+
+      <div class="price-card">
+        <div class="price-icon">🎬</div>
+        <div class="price-name">Netflix</div>
+        <div class="price-currency">AOA</div>
+        <div class="price-amount">5.000</div>
+        <div class="price-period">Kwanzas / mês</div>
+        <ul class="price-features">
+          <li>Full HD & 4K</li>
+          <li>Séries & Filmes</li>
+          <li>Entrega imediata</li>
+        </ul>
+        <a href="https://wa.me/923388748?text=Quero%20assinar%20a%20Netflix%20na%20SM-Max!" class="price-btn">Pedir Agora</a>
+      </div>
+
+      <div class="price-card">
+        <div class="price-icon">📦</div>
+        <div class="price-name">Amazon Prime</div>
+        <div class="price-currency">AOA</div>
+        <div class="price-amount">4.000</div>
+        <div class="price-period">Kwanzas / mês</div>
+        <ul class="price-features">
+          <li>Prime Video</li>
+          <li>Originais Amazon</li>
+          <li>Entrega imediata</li>
+        </ul>
+        <a href="https://wa.me/923388748?text=Quero%20assinar%20o%20Amazon%20Prime%20na%20SM-Max!" class="price-btn">Pedir Agora</a>
+      </div>
+
+      <div class="price-card hero-card">
+        <div class="hot-badge">🔥 Popular</div>
+        <div class="price-icon">✨</div>
+        <div class="price-name">Disney+</div>
+        <div class="price-currency">AOA</div>
+        <div class="price-amount">4.500</div>
+        <div class="price-period">Kwanzas / mês</div>
+        <ul class="price-features">
+          <li>Marvel & Star Wars</li>
+          <li>Pixar & National Geo</li>
+          <li>Entrega imediata</li>
+        </ul>
+        <a href="https://wa.me/923388748?text=Quero%20assinar%20o%20Disney+%20na%20SM-Max!" class="price-btn primary">Pedir Agora</a>
+      </div>
+
+      <div class="price-card">
+        <div class="price-icon">🎭</div>
+        <div class="price-name">HBO Max</div>
+        <div class="price-currency">AOA</div>
+        <div class="price-amount">4.000</div>
+        <div class="price-period">Kwanzas / mês</div>
+        <ul class="price-features">
+          <li>Séries exclusivas</li>
+          <li>Filmes HBO</li>
+          <li>Entrega imediata</li>
+        </ul>
+        <a href="https://wa.me/923388748?text=Quero%20assinar%20o%20HBO%20Max%20na%20SM-Max!" class="price-btn">Pedir Agora</a>
+      </div>
+
+      <div class="price-card">
+        <div class="price-icon">🤖</div>
+        <div class="price-name">ChatGPT Plus</div>
+        <div class="price-currency">AOA</div>
+        <div class="price-amount">6.000</div>
+        <div class="price-period">Kwanzas / mês</div>
+        <ul class="price-features">
+          <li>GPT-4 ilimitado</li>
+          <li>DALL·E & plugins</li>
+          <li>Entrega imediata</li>
+        </ul>
+        <a href="https://wa.me/923388748?text=Quero%20assinar%20o%20ChatGPT%20Plus%20na%20SM-Max!" class="price-btn">Pedir Agora</a>
+      </div>
+
+      <div class="price-card">
+        <div class="price-icon">💎</div>
+        <div class="price-name">Gemini Plus</div>
+        <div class="price-currency">AOA</div>
+        <div class="price-amount">6.500</div>
+        <div class="price-period">Kwanzas / mês</div>
+        <ul class="price-features">
+          <li>IA Google avançada</li>
+          <li>Multimodal</li>
+          <li>Entrega imediata</li>
+        </ul>
+        <a href="https://wa.me/923388748?text=Quero%20assinar%20o%20Gemini%20Plus%20na%20SM-Max!" class="price-btn">Pedir Agora</a>
+      </div>
+
+      <div class="price-card">
+        <div class="price-icon">🧠</div>
+        <div class="price-name">Claude AI</div>
+        <div class="price-currency">AOA</div>
+        <div class="price-amount">7.000</div>
+        <div class="price-period">Kwanzas / mês</div>
+        <ul class="price-features">
+          <li>IA Anthropic</li>
+          <li>Análise avançada</li>
+          <li>Entrega imediata</li>
+        </ul>
+        <a href="https://wa.me/923388748?text=Quero%20assinar%20o%20Claude%20AI%20na%20SM-Max!" class="price-btn">Pedir Agora</a>
+      </div>
+
+      <div class="price-card hero-card">
+        <div class="hot-badge">🌸 Exclusivo</div>
+        <div class="price-icon">🌸</div>
+        <div class="price-name">+500 Doramas</div>
+        <div class="price-currency"></div>
+        <div class="price-amount" style="font-size:1.6rem;">Melhor</div>
+        <div class="price-period">Preço do mercado</div>
+        <ul class="price-features">
+          <li>K-Drama, J-Drama</li>
+          <li>Legendado PT</li>
+          <li>Novidades semanais</li>
+        </ul>
+        <a href="https://wa.me/923388748?text=Quero%20saber%20o%20preço%20dos%20doramas%20na%20SM-Max!" class="price-btn primary">Consultar Preço</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section id="depoimentos">
+  <div class="container">
+    <div class="reveal" style="text-align:center;">
+      <div class="section-eyebrow" style="justify-content:center;">Clientes Reais</div>
+      <h2 class="section-title" style="text-align:center;">Quem Usa <span class="grad-text">Ama</span></h2>
+      <p class="section-desc" style="margin:0 auto 48px; text-align:center;">Veja o que nossos clientes dizem sobre a SM-Max.</p>
+    </div>
+    <div class="reviews-grid reveal">
+      <div class="review-card">
+        <div class="review-quote">"</div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Recebi o acesso ao Netflix em menos de 5 minutos. Qualidade incrível e suporte sempre disponível. Melhor serviço de Angola!</p>
+        <div class="review-author">
+          <div class="author-avatar">A</div>
+          <div><div class="author-name">Ana Cristina</div><div class="author-loc">📍 Luanda</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-quote">"</div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Já uso há 4 meses sem nenhum problema. Tenho Netflix, Disney+ e os doramas. Vale muito a pena o preço!</p>
+        <div class="review-author">
+          <div class="author-avatar">M</div>
+          <div><div class="author-name">Miguel Santos</div><div class="author-loc">📍 Benguela</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-quote">"</div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Comprei o ChatGPT Plus e o Claude. Funcionou na mesma hora. Nunca tive problema e o atendimento é rápido demais!</p>
+        <div class="review-author">
+          <div class="author-avatar">F</div>
+          <div><div class="author-name">Fernanda Lima</div><div class="author-loc">📍 Huambo</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="background:var(--dark2); border-top:1px solid var(--border);">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-eyebrow">Dúvidas Frequentes</div>
+      <h2 class="section-title">Tem <span class="grad-text">Perguntas?</span></h2>
+      <p class="section-desc">Respondemos as mais comuns aqui em baixo.</p>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <div class="faq-q">Como funciona a entrega? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Após a confirmação do pagamento, você recebe o acesso automaticamente pelo WhatsApp em poucos minutos. Rápido e sem complicação.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Funciona em que dispositivos? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Funciona em smartphone Android e iPhone, Smart TV, tablet, computador e notebook. Qualquer dispositivo com acesso à internet.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">E se o acesso parar de funcionar? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Entre em contato pelo WhatsApp e resolvemos em minutos. Trocamos o acesso ou devolvemos o seu dinheiro — sem burocracia.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Quais formas de pagamento são aceitas? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Aceitamos transferência Multicaixa Express, TPA e outras formas. Consulte no WhatsApp para mais detalhes.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Posso assinar mais de uma plataforma? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Sim! Pode assinar quantas plataformas quiser. Consulte sobre combos com desconto especial ao contratar mais de uma.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Os doramas têm legenda em português? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Sim! O nosso catálogo de mais de 500 doramas inclui legendas em português. Novos títulos são adicionados semanalmente.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final" id="contato">
+  <div class="cta-bg"></div>
+  <div class="cta-border"></div>
+  <div class="cta-content">
+    <img src="/mnt/user-data/uploads/52536.png" class="cta-logo" alt="SM-Max">
+    <h2 class="cta-h">Pronto Para<br><span class="grad-text">Começar Agora?</span></h2>
+    <p class="cta-sub">Fale connosco pelo WhatsApp e receba o seu acesso em minutos. Atendimento rápido e personalizado.</p>
+    <a href="https://wa.me/923388748?text=Olá%20SM-Max!%20Quero%20saber%20mais%20sobre%20as%20assinaturas%20de%20streaming!" class="wa-btn">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Chamar no WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <img src="/mnt/user-data/uploads/52536.png" alt="SM-Max">
+    <span class="footer-brand">Streaming SM-Max</span>
+  </div>
+  <span>© 2025 Streaming SM-Max · Todos os direitos reservados · Angola</span>
+</footer>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+(function animCursor(){
+  cursor.style.left = mx - 6 + 'px';
+  cursor.style.top  = my - 6 + 'px';
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx - 18 + 'px';
+  ring.style.top  = ry - 18 + 'px';
+  requestAnimationFrame(animCursor);
+})();
+
+// Particles
+const pc = document.getElementById('particles');
+for(let i = 0; i < 28; i++){
+  const p = document.createElement('div');
+  p.className = 'particle';
+  p.style.left = Math.random()*100 + '%';
+  p.style.width = p.style.height = (Math.random()*2+1) + 'px';
+  p.style.animationDuration = (Math.random()*12+8) + 's';
+  p.style.animationDelay = (Math.random()*10) + 's';
+  p.style.background = Math.random() > 0.5 ? '#f107a3' : '#7b2ff7';
+  pc.appendChild(p);
+}
+
+// Scroll reveal
+const revEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if(e.isIntersecting){
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+revEls.forEach(el => io.observe(el));
+
+// FAQ
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.parentElement;
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if(!wasOpen) item.classList.add('open');
+  });
+});
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if(t){ e.preventDefault(); t.scrollIntoView({behavior:'smooth', block:'start'}); }
+  });
+});
+</script>
+</body>
+</html>
